@@ -1526,23 +1526,31 @@
   function showPetBubble(text, ms){
     var b = $('#petBubble'), pet = $('#pet');
     if(pet.classList.contains('hidden')) return;
-    var r = pet.getBoundingClientRect();
     b.textContent = text;
     b.classList.add('show');
-    b.classList.remove('below');
-    b.style.left = '0px';
-    b.style.top = '0px';
-    var bw = b.offsetWidth || 180;
-    var left = Math.min(Math.max(8, r.left + r.width / 2 - bw / 2), window.innerWidth - bw - 8);
-    var top = r.top - 46;
-    if(top < 8){
-      top = r.bottom + 10;
-      b.classList.add('below');
-    }
-    b.style.left = left + 'px';
-    b.style.top = top + 'px';
+    if(!bubbleRAF) bubbleRAF = requestAnimationFrame(trackBubble);
     clearTimeout(bubbleTimer);
     bubbleTimer = setTimeout(function(){ b.classList.remove('show'); }, ms || 3600);
+  }
+
+  var bubbleRAF = 0;
+  function trackBubble(){
+    var b = $('#petBubble'), pet = $('#pet');
+    if(!b.classList.contains('show') || pet.classList.contains('hidden')){
+      bubbleRAF = 0;
+      return;
+    }
+    var r = pet.getBoundingClientRect();
+    var bw = b.offsetWidth || 180;
+    var bh = b.offsetHeight || 40;
+    var left = Math.min(Math.max(8, r.left + r.width / 2 - bw / 2), window.innerWidth - bw - 8);
+    var top = r.top - bh - 10;
+    var below = top < 8;
+    if(below) top = r.bottom + 10;
+    b.classList.toggle('below', below);
+    b.style.left = left + 'px';
+    b.style.top = top + 'px';
+    bubbleRAF = requestAnimationFrame(trackBubble);
   }
 
   function maybeSpeak(force, boop){
