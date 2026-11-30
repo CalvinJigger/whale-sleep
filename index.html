@@ -1181,8 +1181,8 @@
     renderNight();
     var el = $('#nightOverlay');
     el.hidden = false;
+    el.classList.add('show');
     clearTimeout(overlayTimer);
-    requestAnimationFrame(function(){ el.classList.add('show'); });
     syncLock();
   }
   function closeNight(instant){
