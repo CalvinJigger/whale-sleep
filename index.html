@@ -212,7 +212,7 @@
   footer b{color:var(--muted)}
 
   /* ---------- 桌宠 ---------- */
-  .pet{position:fixed;left:0;top:0;width:92px;height:106px;z-index:50;cursor:pointer;transition:left 6.2s cubic-bezier(.42,.02,.58,.98),top 6.2s cubic-bezier(.42,.02,.58,.98);will-change:left,top;touch-action:manipulation}
+  .pet{position:fixed;left:0;top:0;width:92px;height:106px;z-index:50;cursor:pointer;opacity:0;transition:left 6.2s cubic-bezier(.42,.02,.58,.98),top 6.2s cubic-bezier(.42,.02,.58,.98);will-change:left,top;touch-action:manipulation}
   .pet.hidden{display:none}
   .pet .float{position:relative;width:92px;height:96px;animation:petbob 3.6s ease-in-out infinite;transform-origin:50% 80%}
   @keyframes petbob{0%,100%{transform:translateY(0) rotate(-2.5deg)}50%{transform:translateY(-9px) rotate(2deg)}}
@@ -1521,6 +1521,7 @@
       pet.style.left = left + 'px';
       pet.style.top = top + 'px';
     }
+    pet.style.opacity = '1';
   }
 
   function showPetBubble(text, ms){
